@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+*.tsbuildinfo
+.DS_Store
+.vite
+.ai/local/
+
+# Real endpoints / Cognito IDs live only in local env files — never commit them.
+.env
+.env.*
+!.env.example

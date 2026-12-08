@@ -1,0 +1,11 @@
+{
+  // Fast pass with the native TypeScript 7 compiler over plain .ts files only.
+  // TS 7 has no plugin API, so it cannot see inside .svelte files (named exports from
+  // `<script module>` are invisible); those are covered by svelte-check (TS 6, tooling/).
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node", "svelte", "vite/client", "vitest/globals", "@testing-library/jest-dom/vitest"]
+  },
+  "include": ["src/**/*.ts", "vite.config.ts"],
+  "exclude": ["src/lib/components/ui/**"]
+}
