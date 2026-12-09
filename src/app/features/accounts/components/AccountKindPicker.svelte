@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Button } from '$lib/components/ui/button';
   import { i18n } from '@app/core/i18n/services/i18n.svelte';
-  import type { AccountKind } from '@app/shared/models/financial';
+  import type { AccountKind } from '@app/shared/models/financial-dto';
   import { ACCOUNT_KINDS } from './account-form-state.svelte';
 
   interface Props {

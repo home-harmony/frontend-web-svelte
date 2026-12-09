@@ -1,4 +1,8 @@
-import type { AccountKind, PositiveMoneyDto, SignedMoneyDto } from '@app/shared/models/financial';
+import type {
+  AccountKind,
+  PositiveMoneyDto,
+  SignedMoneyDto,
+} from '@app/shared/models/financial-dto';
 
 export interface AccountResponse {
   readonly id: string;

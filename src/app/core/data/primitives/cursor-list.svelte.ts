@@ -1,18 +1,6 @@
 import { toUiError } from '../../errors/utils/ui-error';
+import type { CursorPageResponse } from '../../http/models/cursor-page-dto';
 import { Resource } from './resource.svelte';
-
-/** Backend cursor page shape (`CursorPageResponse<T>`). */
-export interface CursorPage<T> {
-  readonly items: readonly T[];
-  readonly next_cursor: string | null;
-  readonly has_more: boolean;
-}
-
-export interface CursorListState<T> {
-  readonly items: readonly T[];
-  readonly nextCursor: string | null;
-  readonly hasMore: boolean;
-}
 
 export interface CursorListOptions<K, T> {
   readonly key: () => K | null;
@@ -20,17 +8,18 @@ export interface CursorListOptions<K, T> {
     key: NoInfer<K>,
     cursor: string | null,
     signal: AbortSignal,
-  ) => Promise<CursorPage<T>>;
+  ) => Promise<CursorPageResponse<T>>;
   readonly onError?: (err: unknown, key: NoInfer<K>) => boolean;
 }
 
-const EMPTY: CursorListState<never> = { items: [], nextCursor: null, hasMore: false };
+const EMPTY: CursorPageResponse<never> = { items: [], next_cursor: null, has_more: false };
 
 /**
  * Cursor-paginated list: the first page loads with the key (like {@link Resource});
  * `loadMore()` appends pages and is discarded if the key changes meanwhile.
+ * `data` holds the accumulated wire page; read it through `items` / `hasMore`.
  */
-export class CursorList<K, T> extends Resource<K, CursorListState<T>> {
+export class CursorList<K, T> extends Resource<K, CursorPageResponse<T>> {
   loadingMore = $state(false);
 
   readonly #loadPage: CursorListOptions<K, T>['loadPage'];
@@ -39,7 +28,7 @@ export class CursorList<K, T> extends Resource<K, CursorListState<T>> {
     super({
       key: options.key,
       initial: EMPTY,
-      load: async (key, signal) => toState(await options.loadPage(key, null, signal)),
+      load: (key, signal) => options.loadPage(key, null, signal),
       ...(options.onError ? { onError: options.onError } : {}),
     });
     this.#loadPage = options.loadPage;
@@ -50,12 +39,12 @@ export class CursorList<K, T> extends Resource<K, CursorListState<T>> {
   }
 
   get hasMore(): boolean {
-    return this.data.hasMore;
+    return this.data.has_more;
   }
 
   async loadMore(): Promise<void> {
     const key = this.currentKey;
-    const cursor = this.data.nextCursor;
+    const cursor = this.data.next_cursor;
     if (key === null || cursor === null || this.loadingMore || this.loading) {
       return;
     }
@@ -64,8 +53,7 @@ export class CursorList<K, T> extends Resource<K, CursorListState<T>> {
     try {
       const page = await this.#loadPage(key, cursor, ticket.signal);
       if (ticket.isCurrent()) {
-        const next = toState(page);
-        this.data = { ...next, items: [...this.data.items, ...next.items] };
+        this.data = { ...page, items: [...this.data.items, ...page.items] };
       }
     } catch (err: unknown) {
       if (ticket.isCurrent()) {
@@ -81,8 +69,4 @@ export class CursorList<K, T> extends Resource<K, CursorListState<T>> {
   protected override onReset(): void {
     this.loadingMore = false;
   }
-}
-
-function toState<T>(page: CursorPage<T>): CursorListState<T> {
-  return { items: page.items, nextCursor: page.next_cursor, hasMore: page.has_more };
 }

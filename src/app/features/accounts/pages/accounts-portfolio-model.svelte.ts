@@ -6,7 +6,10 @@ import {
 } from '@app/core/context/stores/workspace.svelte';
 import { Resource } from '@app/core/data/primitives/resource.svelte';
 import { DialogSlot } from '@app/core/ui/primitives/dialog-slot.svelte';
-import type { ListMemberLookupResponse, MemberLookupItem } from '@app/shared/models/member-lookup';
+import type {
+  ListMemberLookupResponse,
+  MemberLookupItem,
+} from '@app/shared/models/member-lookup-dto';
 import { listActiveMembers } from '@app/shared/services/family-members-lookup';
 import type { AccountKindFilter } from '../models/account-kind-filter';
 import type { AccountResponse, ListAccountsResponse } from '../models/accounts-dto';

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { i18n } from '@app/core/i18n/services/i18n.svelte';
   import MoneyDisplay from '@app/shared/components/money-display/MoneyDisplay.svelte';
-  import type { PositiveMoneyDto } from '@app/shared/models/financial';
+  import type { PositiveMoneyDto } from '@app/shared/models/financial-dto';
   import { computeCreditUtilizationPercent } from '../utils/chart-scale';
 
   interface Props {

@@ -6,7 +6,7 @@ import type {
   FamilySummaryDto,
   ListUserFamiliesResponse,
   UserFamilySummaryDto,
-} from '../models/workspace';
+} from '../models/workspace-dto';
 import {
   canRoleAccessAccounts,
   canRoleAccessLedger,

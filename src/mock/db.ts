@@ -6,8 +6,8 @@ import type {
   AccountResponse,
   AccountSnapshotResponse,
 } from '@app/features/accounts/models/accounts-dto';
-import type { UserFamilySummaryDto } from '@app/core/context/models/workspace';
-import type { MemberLookupItem } from '@app/shared/models/member-lookup';
+import type { UserFamilySummaryDto } from '@app/core/context/models/workspace-dto';
+import type { MemberLookupItem } from '@app/shared/models/member-lookup-dto';
 import { defaultPermissionsForRole } from '@app/core/context/utils/rbac';
 
 export interface MockDb {

@@ -8,8 +8,8 @@
   import { i18n } from '@app/core/i18n/services/i18n.svelte';
   import CurrencyCombobox from '@app/shared/components/currency-combobox/CurrencyCombobox.svelte';
   import ErrorAlert from '@app/shared/components/error-alert/ErrorAlert.svelte';
-  import type { AccountKind } from '@app/shared/models/financial';
-  import type { MemberLookupItem } from '@app/shared/models/member-lookup';
+  import type { AccountKind } from '@app/shared/models/financial-dto';
+  import type { MemberLookupItem } from '@app/shared/models/member-lookup-dto';
   import type { AccountResponse } from '../models/accounts-dto';
   import { accountsApi } from '../services/accounts-api';
   import AccountKindPicker from './AccountKindPicker.svelte';

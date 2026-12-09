@@ -12,14 +12,6 @@ export interface AuthSession {
   readonly user: AuthUser;
 }
 
-export interface CognitoTokenResponse {
-  readonly id_token: string;
-  readonly access_token: string;
-  readonly refresh_token?: string;
-  readonly expires_in: number;
-  readonly token_type: string;
-}
-
 export type AuthErrorReason =
   | 'STATE_MISMATCH'
   | 'MISSING_CODE'

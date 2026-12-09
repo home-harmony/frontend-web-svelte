@@ -1,5 +1,5 @@
 import type { Role } from '../models/rbac';
-import type { UserFamilySummaryDto } from '../models/workspace';
+import type { UserFamilySummaryDto } from '../models/workspace-dto';
 import { defaultPermissionsForRole } from '../utils/rbac';
 import { ActiveFamilyStore } from './active-family.svelte';
 import { WorkspaceStore } from './workspace.svelte';

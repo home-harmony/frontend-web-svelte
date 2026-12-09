@@ -1,6 +1,7 @@
 import { flushSync } from 'svelte';
 import { ApiHttpError } from '../../http/models/api-http-error';
-import { CursorList, type CursorPage } from './cursor-list.svelte';
+import type { CursorPageResponse } from '../../http/models/cursor-page-dto';
+import { CursorList } from './cursor-list.svelte';
 import { Resource, type ResourceOptions } from './resource.svelte';
 
 /** Deferred promise: lets a test decide when (and in which order) responses arrive. */
@@ -133,7 +134,7 @@ describe('Resource', () => {
 });
 
 describe('CursorList', () => {
-  const page = (items: number[], next: string | null): CursorPage<number> => ({
+  const page = (items: number[], next: string | null): CursorPageResponse<number> => ({
     items,
     next_cursor: next,
     has_more: next !== null,
@@ -159,7 +160,7 @@ describe('CursorList', () => {
 
   it('discards a loadMore response that arrives after the key changed', async () => {
     let key = $state('a');
-    const more = deferred<CursorPage<number>>();
+    const more = deferred<CursorPageResponse<number>>();
     const loadPage = vi.fn((k: string, cursor: string | null) =>
       cursor === null ? Promise.resolve(page(k === 'a' ? [1] : [9], 'next')) : more.promise,
     );

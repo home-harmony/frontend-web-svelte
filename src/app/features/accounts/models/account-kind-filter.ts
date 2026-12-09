@@ -1,4 +1,4 @@
-import type { AccountKind } from '@app/shared/models/financial';
+import type { AccountKind } from '@app/shared/models/financial-dto';
 
 export type AccountKindFilter = 'all' | AccountKind;
 

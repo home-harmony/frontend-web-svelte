@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import type { Permission, Role } from '@app/core/context/models/rbac';
-import type { UserFamilySummaryDto } from '@app/core/context/models/workspace';
+import type { UserFamilySummaryDto } from '@app/core/context/models/workspace-dto';
 import { workspace } from '@app/core/context/stores/workspace.svelte';
 import { defaultPermissionsForRole } from '@app/core/context/utils/rbac';
 import { ApiHttpError } from '@app/core/http/models/api-http-error';

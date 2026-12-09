@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Badge } from '$lib/components/ui/badge';
   import { i18n } from '@app/core/i18n/services/i18n.svelte';
-  import type { AccountKind } from '@app/shared/models/financial';
+  import type { AccountKind } from '@app/shared/models/financial-dto';
 
   const HEX_COLOR_PATTERN = /^#[0-9A-Fa-f]{6}$/;
 

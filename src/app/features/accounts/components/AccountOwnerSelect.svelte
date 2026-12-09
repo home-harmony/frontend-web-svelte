@@ -2,7 +2,7 @@
   import { Label } from '$lib/components/ui/label';
   import * as Select from '$lib/components/ui/select';
   import { i18n } from '@app/core/i18n/services/i18n.svelte';
-  import type { MemberLookupItem } from '@app/shared/models/member-lookup';
+  import type { MemberLookupItem } from '@app/shared/models/member-lookup-dto';
 
   interface Props {
     members: readonly MemberLookupItem[];

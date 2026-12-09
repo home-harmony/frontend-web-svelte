@@ -14,9 +14,3 @@ export type SignedMoneyDto = MoneyWire;
 
 /** Backend `PositiveMoney`: `amount` is strictly greater than zero. */
 export type PositiveMoneyDto = MoneyWire;
-
-export interface CursorPageResponse<T> {
-  readonly items: readonly T[];
-  readonly next_cursor: string | null;
-  readonly has_more: boolean;
-}

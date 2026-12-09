@@ -10,7 +10,7 @@
 - **One-way imports**, enforced by `tooling/eslint.base.js`:
   `features/<context>` → `shared` → `core` → `lib`.
   - `src/lib/`: shadcn-svelte CLI output (`components/ui`, `hooks`, `utils.ts`). It never imports `@app/*`.
-  - `src/app/core/`: app-wide infrastructure only: `auth`, `config`, `context`, `errors`, `http`, `i18n`, `routing`, `storage`, `theme`. No feature DTOs or feature API modules.
+  - `src/app/core/`: app-wide infrastructure only: `auth`, `config`, `context`, `data`, `errors`, `http`, `i18n`, `routing`, `storage`, `testing`, `theme`, `ui`. No feature DTOs or feature API modules. Wire envelopes used by `core` itself (`ProblemDetails`, `CursorPageResponse`) live in `core/http/models/`; `core` cannot import `shared`, so never re-declare them elsewhere.
   - `src/app/shared/`: domain-agnostic UI and helpers used by 2+ contexts (`AppShell`, `MoneyDisplay`, `CurrencyCombobox`, …). Never imports `features/`.
   - `src/app/features/<context>/`: one folder per DDD bounded context (`family`, `accounts`, `ledger`, `debt-planner`, `recurring`, `budget`, `goals`). Sibling features never import each other. Promote shared contracts to `shared/` or `core/context/models/`.
   - `src/app/routes.ts`: the only route table. `src/mock/`: dev-only fake backend, outside the DAG and never imported by `src/app`.
@@ -91,6 +91,9 @@ Every routed page with data, filters, dialogs or mutations is split in two:
   - Components and stores never call `fetch` or a third-party HTTP client directly.
   - Each feature exposes one `features/<context>/services/<context>-api.ts` object whose methods mirror backend routes 1:1.
 - **Wire types live in `models/<context>-dto.ts`** and match the Rust payloads exactly (snake_case fields, decimal strings).
+  - A `*-dto.ts` file holds wire types only (backend or Cognito payloads); app-side types stay in other model files.
+  - Name them after the Rust type (`AccountResponse`, `FamilySummaryDto`, `CursorPageResponse`). A frontend-only subset of a wire type says so in its doc comment.
+  - **Casing:** DTO fields and wire enum values are snake_case; everything the frontend defines (app types, component props, store/model fields, getters) is camelCase. DTOs flow to components unchanged; there is no generic key-renaming layer. Convert explicitly only where the UI shape differs (e.g. `CursorList` exposes `items`/`hasMore`, form state builds the request).
 - **Loading = primitives, not hand-written effects.** Pages never write their own load `$effect`, request counter or `AbortController`:
   - `Resource({ key, load, initial, onError })`: `key()` is reactive; a new key (JSON-compared) aborts the previous request and loads; `null` disables and resets. Exposes `data`, `loading`, `error`, `reload()`, `update(fn)`.
   - `CursorList({ key, loadPage })`: same, plus `items`, `hasMore`, `loadingMore`, `loadMore()` (discarded if the key changes meanwhile).

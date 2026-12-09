@@ -1,5 +1,5 @@
+import type { CursorPageResponse } from '@app/core/http/models/cursor-page-dto';
 import { api } from '@app/core/http/services/api-client';
-import type { CursorPageResponse } from '@app/shared/models/financial';
 import type {
   AccountResponse,
   AccountSnapshotResponse,

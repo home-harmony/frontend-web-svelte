@@ -1,6 +1,6 @@
 import { flushSync } from 'svelte';
 import type { Role } from '@app/core/context/models/rbac';
-import type { UserFamilySummaryDto } from '@app/core/context/models/workspace';
+import type { UserFamilySummaryDto } from '@app/core/context/models/workspace-dto';
 import { ActiveFamilyStore } from '@app/core/context/stores/active-family.svelte';
 import { WorkspaceStore } from '@app/core/context/stores/workspace.svelte';
 import { defaultPermissionsForRole } from '@app/core/context/utils/rbac';

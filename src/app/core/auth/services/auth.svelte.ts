@@ -1,13 +1,8 @@
 import { appConfig, type AppConfig } from '../../config/models/app-config';
 import { activeFamily, type ActiveFamilyStore } from '../../context/stores/active-family.svelte';
 import { readStorage, writeStorage } from '../../storage/utils/safe-storage';
-import type {
-  AuthErrorReason,
-  AuthSession,
-  AuthUser,
-  CallbackOutcome,
-  CognitoTokenResponse,
-} from '../models/auth';
+import type { AuthErrorReason, AuthSession, AuthUser, CallbackOutcome } from '../models/auth';
+import type { CognitoTokenResponse } from '../models/cognito-dto';
 import { deriveCodeChallenge, generateCodeVerifier, generateOAuthState } from '../utils/pkce';
 import { parseAndValidateIdToken, sanitizeReturnUrl } from '../utils/token-validator';
 

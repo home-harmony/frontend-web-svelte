@@ -5,9 +5,9 @@ import {
 } from '@app/core/context/stores/workspace.svelte';
 import { CursorList } from '@app/core/data/primitives/cursor-list.svelte';
 import { Resource } from '@app/core/data/primitives/resource.svelte';
+import type { CursorPageResponse } from '@app/core/http/models/cursor-page-dto';
 import { DialogSlot } from '@app/core/ui/primitives/dialog-slot.svelte';
 import { navigate } from '@app/routes';
-import type { CursorPageResponse } from '@app/shared/models/financial';
 import type { AccountResponse, AccountSnapshotResponse } from '../models/accounts-dto';
 import { accountsApi } from '../services/accounts-api';
 import { canManageAccount } from '../utils/account-policy';
