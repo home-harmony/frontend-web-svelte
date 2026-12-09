@@ -1,7 +1,8 @@
 # AGENTS.md — `frontend-web-svelte/` (Svelte 5 SPA)
 
-> Entry point for AI agents working in `frontend-web-svelte/`. Status: **spike** evaluating Svelte 5 +
-> shadcn-svelte as the successor of `../frontend-web` (Angular).
+> Entry point for AI agents working in `frontend-web-svelte/`. Status: **closed spike** (read-only evidence). It
+> evaluated Svelte 5 + shadcn-svelte as a successor of `../frontend-web`. The decision was to keep
+> Angular: see [ADR-0024](../documentation/decisions/0024-retain-angular-over-svelte.md). Do not add features here.
 > Cross-repo governance and domain rules: [`../documentation/AGENTS.md`](../documentation/AGENTS.md).
 
 ---

@@ -2,6 +2,10 @@
 
 _Date: 2026-12-08 · Scope: one vertical slice · Stack: plain Vite + Svelte + sv-router + TS 7_
 
+> **Outcome (2026-12-09):** Angular retained. See
+> [ADR-0024](../documentation/decisions/0024-retain-angular-over-svelte.md). The follow-up
+> refactoring is in [`frontend-web/REFACTORING-PLAN.md`](../frontend-web/REFACTORING-PLAN.md).
+
 ## 1. Verdict
 
 **Technically feasible, with no blockers.** The slice ships under the unchanged CloudFront CSP. It
